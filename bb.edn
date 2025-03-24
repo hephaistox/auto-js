@@ -1,8 +1,7 @@
 {:deps {com.github.hephaistox/auto-build {:git/sha "bf6ae442341137886bcde95d1780f820d75d3e5a"}}
  :paths ["src"]
  :tasks
- {:init (do (def exit System/exit))
-  :requires [[auto-build.os.exit-codes]]
+ {:requires [[auto-build.os.exit-codes] [auto-build.os.exiting :refer [exit]]]
   auto-build-pin {:doc "Check auto-build is pinned on its latest commit"
                   :requires [[auto-build.tasks.maintenance :as maintenance]
                              [auto-build.echo :refer [level1-header]]]
@@ -22,7 +21,11 @@
   clean {:doc "Clean temporary files"
          :requires [[auto-build.tasks.clean :as task-clean]
                     [auto-build.echo :refer [level1-header]]]
-         :task (-> (task-clean/clean level1-header "." [".DS_Store"] [".cpcache"] (current-task))
+         :task (-> (task-clean/clean level1-header
+                                     "."
+                                     [".DS_Store"]
+                                     [".cpcache" ".shadow-cljs" "node_modules" "tmp"]
+                                     (current-task))
                    exit)}
   clj-test
   {:doc "Test with clj"
@@ -56,8 +59,9 @@
                   exit)}
   docs {:doc "Docs"
         :requires [[auto-build.tasks.docs :as build-docs] [auto-build.echo :refer [level1-header]]]
-        :task (-> (build-docs/docs level1-header "." (current-task) "gh-pages")
-                  exit)}
+        :task (->
+                (build-docs/docs level1-header "." (current-task) "gh-pages" ":codox:for-clj-repl")
+                exit)}
   format {:doc "Format"
           :requires [[auto-build.tasks.formatting :as task-format]
                      [auto-build.echo :refer [level1-header]]]
@@ -76,7 +80,7 @@
   repl {:doc "Clojure repl"
         :override-builtin true
         :requires [[auto-build.tasks.repl :as build-repl] [auto-build.echo :refer [level1-header]]]
-        :task (-> (build-repl/repl level1-header "." (current-task))
+        :task (-> (build-repl/repl level1-header "." (current-task) [:repl] 7005)
                   exit)}
   uberjar {:doc "Uberjar"
            :override-builtin true

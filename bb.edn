@@ -1,4 +1,4 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "bf6ae442341137886bcde95d1780f820d75d3e5a"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "5b133a06a0105af26aa5fb140dc0c51d069c19ef"}}
  :paths ["src"]
  :tasks
  {:init (do (def exit System/exit))

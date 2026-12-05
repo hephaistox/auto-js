@@ -1,0 +1,7 @@
+;; Files shared by the hephaistox projects, copied from their source project by `bb copy`.
+;; commit_validation.yml and dependabot.yml are not shared: their steps and ecosystems depend on the project.
+{com.github.hephaistox/auto-build {:files [".zprintrc"
+                                           "LICENSE.md"
+                                           "docs/img/automaton_duck.png"
+                                           ".github/workflows/dependencies.yml"
+                                           ".github/workflows/dependabot_merge.yml"]}}

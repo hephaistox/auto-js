@@ -1,15 +1,15 @@
 {:aliases
- {:antq {:deps {com.github.liquidz/antq {:mvn/version "2.10.1241"}}
+ {:antq {:deps {com.github.liquidz/antq {:mvn/version "2.11.1276"}}
          :main-opts ["-m" "antq.core"]}
-  :build {:deps {io.github.clojure/tools.build {:git/sha "52cf7d6"
-                                                :git/tag "v0.10.6"}}
+  :build {:deps {io.github.clojure/tools.build {:git/sha "1176afd"
+                                                :git/tag "v0.10.14"}}
           :extra-paths ["build"]}
   :clj-test-runner {:exec-fn cognitect.test-runner.api/test
                     :extra-deps {com.cognitect/test-runner
                                  {:git/url "https://github.com/cognitect-labs/test-runner"
                                   :sha "3f288f1f16d167723ad87cc35b1dfee3c1681e10"}}}
-  :cljs-deps {:extra-deps {metosin/malli {:mvn/version "0.16.1"}
-                           thheller/shadow-cljs {:mvn/version "2.28.19"}}
+  :cljs-deps {:extra-deps {metosin/malli {:mvn/version "0.20.4"}
+                           thheller/shadow-cljs {:mvn/version "3.5.15"}}
               :extra-paths
               ["src/cljc" "src/cljs" "env/dev/resources" "test/cljc" "test/cljs" "test/resources"]}
   :codox {:exec-args
@@ -23,10 +23,10 @@
           :extra-deps {codox/codox {:mvn/version "0.10.8"}}}
   :repl {:exec-args {:port 7001}
          :exec-fn auto-build.repl.entry-point/start
-         :extra-deps {cider/cider-nrepl {:mvn/version "0.50.2"}
+         :extra-deps {cider/cider-nrepl {:mvn/version "0.64.1"}
                       io.github.hephaistox/auto-build {:git/sha
                                                        "e907e29f65049a805c5a33e2f60bbe838c268a1a"}
-                      refactor-nrepl/refactor-nrepl {:mvn/version "3.10.0"}}
+                      refactor-nrepl/refactor-nrepl {:mvn/version "3.16.0"}}
          :extra-paths
          ["env/dev/resources" "test/clj" "test/cljc" "test/resources" "test/src" "test/resources"]}
   :test-clj {:extra-paths ["test/clj" "test/cljc" "test/resources"]

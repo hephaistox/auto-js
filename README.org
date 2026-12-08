@@ -22,6 +22,6 @@ If every tool, when ordered, or even of its own accord, could do the work that b
 - Contains simulation based jobshop
 
 * LICENCE
-See license information in [[LICENSE.md][Attribution-NonCommercial 4.0 International]]
+See the license in [[LICENSE.md]].
 
 Copyright © 2020-2024 Hephaistox

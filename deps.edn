@@ -33,7 +33,7 @@
              :main-opts
              ["-m" "cognitect.test-runner" "-r" ".*-test.*" "-d" "test/unit/clj" "test/unit/cljc"]}
   :test-demo {:extra-paths ["test/demo/cljc"]}}
- :deps {com.github.hephaistox/auto-opti {:git/sha "7dbe2bc6f76d09af5b2f4a47334bb270793a78cc"}
+ :deps {com.github.hephaistox/auto-opti {:git/sha "32e8b7d3bfd9fae9b8f7421d200557933987a405"}
         com.hypirion/clj-xchart {:local/root "clj-xchart"}
         io.github.hephaistox/auto-core {:git/sha "4d41497668ada474e8089403cf6f5e9d263e18ad"}}
  :paths ["src/cljc" "src/clj"]}

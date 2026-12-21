@@ -35,7 +35,7 @@ jobs:
            check-latest: true
       - name: Install clojure tools
         # See https://github.com/DeLaGuardo/setup-clojure/commits/main/
-        uses: DeLaGuardo/setup-clojure@6d46099eae24853c33c0482f2bb54edf4f1a4c74 #v13.7.0
+        uses: DeLaGuardo/setup-clojure@904f30e4c15ed93873427f018aac3de830a2f04a #v13.8.0
         with:
           cli: 1.12.8.1686
           bb: 1.13.230
@@ -66,7 +66,7 @@ jobs:
         run: git diff
       - name: Pushed code should already be formatted
         # See https://github.com/CatChen/check-git-status-action
-        uses: CatChen/check-git-status-action@fb60fe626b56d5a4adcb227327ba4d24326a873a  #v1.4.4
+        uses: CatChen/check-git-status-action@145c6862ec36429d009388546d022b5ae4d0ebae  #v1.4.4
         with:
           fail-if-not-clean: true
           request-changes-if-not-clean: false
